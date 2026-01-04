@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mini E-Commerce App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav id="navBar" class="hidden">
+    <a onclick="showSection('home')">Home</a>
+    <a onclick="showSection('cart'); showCart()">Cart</a>
+    <a onclick="showSection('dashboard'); loadDashboard()">Dashboard</a>
+    <a onclick="logout()">Logout</a>
+</nav>
+
+<div class="container">
+
+    <!-- Login -->
+    <div id="loginSection">
+        <h1>Login</h1>
+        <input type="email" id="loginEmail" placeholder="Email">
+        <input type="password" id="loginPassword" placeholder="Password">
+        <button onclick="login()">Login</button>
+        <p class="center-text">Don't have an account?
+            <a onclick="showSection('register')">Register</a>
+        </p>
+    </div>
+
+    <!-- Register -->
+    <div id="registerSection" class="hidden">
+        <h1>Register</h1>
+        <input type="text" id="regName" placeholder="Name">
+        <input type="email" id="regEmail" placeholder="Email">
+        <input type="password" id="regPassword" placeholder="Password">
+        <button onclick="register()">Register</button>
+        <p class="center-text">Already have an account?
+            <a onclick="showSection('login')">Login</a>
+        </p>
+    </div>
+
+    <!-- Home -->
+    <div id="homeSection" class="hidden">
+        <h1>Products</h1>
+        <div id="products" class="product-list"></div>
+    </div>
+
+    <!-- Cart -->
+    <div id="cartSection" class="hidden">
+        <h1>Your Cart</h1>
+        <div id="cartItems"></div>
+        <h2>Total: ₹<span id="total">0</span></h2>
+        <button onclick="showSection('checkout')">Proceed to Checkout</button>
+    </div>
+
+    <!-- Checkout -->
+    <div id="checkoutSection" class="hidden">
+        <h1>Checkout</h1>
+        <input type="text" id="address" placeholder="Enter Address">
+        <input type="text" id="phone" placeholder="Enter Phone Number">
+        <button onclick="placeOrder()">Place Order</button>
+    </div>
+
+    <!-- Confirmation -->
+    <div id="confirmationSection" class="hidden">
+        <h1>Order Placed Successfully!</h1>
+        <p>Your Order ID: <span id="orderId"></span></p>
+        <button onclick="showSection('dashboard'); loadDashboard()">Go to Dashboard</button>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboardSection" class="hidden">
+        <h1>Dashboard</h1>
+        <p>Welcome, <span id="username"></span></p>
+        <h2>Your Orders</h2>
+        <div id="orders"></div>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
